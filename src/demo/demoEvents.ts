@@ -1,0 +1,90 @@
+/**
+ * Deterministic Interpreter Stream Events for Demo Mode
+ * Used only when DEMO MODE is explicitly activated.
+ */
+
+import { InterpreterEvent, InterpreterSessionMetrics } from '../types/state';
+
+export const DETERMINISTIC_DEMO_EVENTS: InterpreterEvent[] = [
+  {
+    id: 'evt-101',
+    timestamp: '12:42:08',
+    rawTimeMs: 1724560928000,
+    type: 'QUESTION_CUE',
+    title: 'Question Marker Detected',
+    description: 'Eyebrows raised 44% with forward head tilt (+12°) during gloss YOU GO SCHOOL.',
+    confidence: 89,
+    severity: 'WARNING',
+    status: 'PENDING',
+    glossContext: 'YOU GO SCHOOL',
+    nmmMarker: 'Eyebrow Raise (0.44) + 12° Roll Tilt',
+    evidenceReason: 'Signer converted declarative sentence into interrogative question using facial grammar.',
+  },
+  {
+    id: 'evt-102',
+    timestamp: '12:42:11',
+    rawTimeMs: 1724560931000,
+    type: 'LOW_CONFIDENCE',
+    title: 'Low Confidence Ambiguity Flag',
+    description: 'Hand partially occluded by frame boundary; multi-signal confidence dipped to 60%.',
+    confidence: 60,
+    severity: 'CRITICAL',
+    status: 'PENDING',
+    glossContext: 'YOU GO SCHOOL (OCCLUDED)',
+    nmmMarker: 'Incomplete hand landmark track',
+    evidenceReason: 'Guardrail suppressed guess. Repeat recommended.',
+  },
+  {
+    id: 'evt-103',
+    timestamp: '12:42:15',
+    rawTimeMs: 1724560935000,
+    type: 'NEGATION_CUE',
+    title: 'Negation Syntax Detected',
+    description: 'Head yaw oscillation (18° turn) without explicit manual NOT.',
+    confidence: 91,
+    severity: 'WARNING',
+    status: 'REVIEWED',
+    glossContext: 'YOU GO SCHOOL',
+    nmmMarker: 'Head Shake (Yaw 18°) + Brow Furrow',
+    evidenceReason: 'Linguistic negation marked purely through head kinematics.',
+  },
+  {
+    id: 'evt-104',
+    timestamp: '12:42:19',
+    rawTimeMs: 1724560939000,
+    type: 'HIGH_CONFIDENCE',
+    title: 'High-Confidence Gesture Match',
+    description: 'Clean hand geometry and orientation match standard ISL vocabulary template (94% manual confidence).',
+    confidence: 94,
+    severity: 'SUCCESS',
+    status: 'CORRECT',
+    glossContext: 'SCHOOL',
+    nmmMarker: 'Dual palm clapping contact',
+    evidenceReason: 'High temporal consistency and stability.',
+  },
+  {
+    id: 'evt-105',
+    timestamp: '12:42:24',
+    rawTimeMs: 1724560944000,
+    type: 'EMPHASIS_CUE',
+    title: 'Emphasis Marker Detected',
+    description: 'Assertive forward nod thrust with accelerated manual velocity.',
+    confidence: 90,
+    severity: 'SUCCESS',
+    status: 'CORRECT',
+    glossContext: 'YOU GO SCHOOL',
+    nmmMarker: 'Downward head nod thrust + 1.4× velocity',
+    evidenceReason: 'Imperative emphasis reconstructed in output.',
+  },
+];
+
+export const DETERMINISTIC_DEMO_SESSION_METRICS: InterpreterSessionMetrics = {
+  durationSeconds: 762,
+  totalSignsAnalyzed: 147,
+  questionCuesDetected: 18,
+  negationCuesDetected: 7,
+  lowConfidenceEvents: 5,
+  potentialMissedCues: 2,
+  overallConfidence: 91,
+  startTime: '12:30:00',
+};
